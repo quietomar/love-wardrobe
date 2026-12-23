@@ -1,0 +1,94 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دولاب الرسايل</title>
+<meta name="claude:search" content="Arabic advent calendar shaped like a wardrobe with 30 drawers. A new love letter unlocks each day. Night plum and gold design.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap">
+<style>
+/* layout: title, countdown, wardrobe with 5x6 drawers, letter overlay */
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#1d1030;--bg2:#4a1d52;--wood:#f4ead9;--shade:#cdb993;--rose:#c2416b;--gold:#e8c478;--ink:#3a1f33;--fg:#fbeff4;--d:"Aref Ruqaa",serif;--b:Tajawal,sans-serif}
+body{margin:0;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%) fixed var(--bg);color:var(--fg);font-family:var(--b)}
+main{max-width:460px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center;direction:rtl}
+h1{font-family:var(--d);color:var(--gold);font-size:2.2rem;margin:0}p{margin:6px 0}
+.lights{display:flex;justify-content:space-between;margin-bottom:14px}.lights i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 3px var(--gold);animation:t 2s infinite alternate}.lights i:nth-child(even){animation-delay:1s}
+@keyframes t{to{opacity:.35}}
+.cab{position:relative;margin-top:18px;background:var(--wood);border-radius:90px 90px 10px 10px;padding:56px 12px 14px;border:4px solid var(--shade);perspective:1200px}
+.crown{position:absolute;top:14px;inset-inline:0;font-family:var(--d);color:var(--ink);font-size:1.3rem}
+.inside{position:relative}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;background:var(--ink);padding:8px;border-radius:8px}
+.grid button{aspect-ratio:1;border:2px solid var(--shade);border-radius:6px;background:var(--wood);color:var(--ink);font:700 1.05rem var(--b);cursor:pointer;padding:0;min-width:0}
+.grid button:after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin:2px auto 0}
+.grid button.lock{opacity:.45}.grid button.seen{background:var(--rose);color:var(--fg)}.grid button.today{box-shadow:0 0 14px 4px var(--gold)}
+.door{position:absolute;top:0;bottom:0;width:50%;background:var(--wood);border:3px solid var(--shade);box-sizing:border-box;transition:transform 1.3s,visibility 0s 1.3s;z-index:2}
+.door:before{content:"♥";position:absolute;top:40%;left:50%;translate:-50%;color:var(--rose);font-size:3rem}
+.l{left:0;transform-origin:left;border-right:5px solid var(--rose)}.r{right:0;transform-origin:right;border-left:5px solid var(--rose)}
+.open .l{transform:rotateY(-105deg);visibility:hidden}.open .r{transform:rotateY(105deg);visibility:hidden}
+.go{margin-top:16px;background:var(--rose);color:var(--fg);border:0;border-radius:99px;padding:12px 26px;font:700 1rem var(--b);cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#ov{position:fixed;inset:0;background:#0d0617e6;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9;direction:rtl}
+#paper{background:var(--wood);color:var(--ink);border-radius:10px;padding:28px 22px;max-width:440px;min-height:50vh;width:100%;box-sizing:border-box;max-height:85vh;overflow:auto;animation:up .6s}
+#paper h2{font-family:var(--d);color:var(--rose);margin:0 0 12px}#txt{font:400 2rem/1.9 var(--d)}#paper h2{font-size:2rem}#sig{font-size:1.2rem}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1 id="title"></h1><p id="status"></p><p id="count" aria-live="polite"></p>
+<div class="cab"><div class="crown">٣٠ يوم حب</div><div class="inside" id="in"><div class="grid" id="g"></div><div class="door l"></div><div class="door r"></div></div></div>
+<button class="go" id="go">افتحي هديتك</button>
+</main>
+<div id="ov" hidden role="dialog" aria-modal="true"><div id="paper"><h2 id="h"></h2><p id="txt"></p><p id="sig"></p><button class="go" id="x">اقفلي الدرج</button></div></div>
+<script>
+// ===== عدّل من هنا =====
+const CONFIG={title:"لحبيبتي",signature:"من اللي بيحبك",start:"2026-12-23"};
+const LETTERS=[
+ "أول يوم في حكايتنا الصغيرة. من النهارده ولمدة شهر، كل يوم عندي حاجة جديدة نفسي أقولها لك من قلبي.",
+ "ضحكتك أول حاجة بتيجي في بالي لما يومي يتقل عليا. بتخففه وتغير مزاجي كله من غير ما تعرفي حتى.",
+ "لو خيروني أبدأ حياتي من الأول، هختارك تاني من غير تفكير، وهدوّر عليكي بدري شوية عشان نلحق أيام أكتر.",
+ "بحب الطريقة اللي بتحكي بيها عن حاجة مفرحاكي. عينيكي بتلمع وبتسبق كلامك، وأنا ببقى مبسوط لمجرد إني بتفرج.",
+ "انتي المكان اللي برتاح فيه بجد، حتى لو إحنا وسط زحمة ودوشة. وجودك جنبي كفاية إن قلبي يهدى.",
+ "شكرًا إنك بتسمعيني بصبر حتى وأنا بعيد نفس الحكاية للمرة العاشرة، وبتضحكي كأنك أول مرة تسمعيها مني.",
+ "معاكي حتى السكوت مش محرج. ممكن نقعد ساعة من غير ولا كلمة، وأحس إني قلت كل اللي جوايا.",
+ "لو النهارده كان تقيل عليكي، سيبي كل حاجة شوية وتعالي احكيلي. مش لازم نلاقي حل، المهم إنك متشيليش لوحدك.",
+ "بحب إني لما أشوف حاجة حلوة أو أسمع حاجة تضحك، أول ما أفكر فيه إني لازم أحكيهالك في ساعتها.",
+ "انتي بتخليني عايز أبقى أحسن كل يوم، من غير ما تطلبي مني حاجة. يكفيني إني أشوفك مطمنة وفخورة بيا.",
+ "حتى زعلك بيهمني ومش بستقله أبدًا. قوليلي على اللي مضايقك، وأنا هسمعك للآخر من غير ما أقاطعك ولا أتخانق.",
+ "أحلى خططي اللي جاية كلها فيها كرسي جنبي ليكي. السفر والفسح وحتى القعدة العادية ملهاش طعم من غيرك.",
+ "ضحكنا على حاجات محدش في الدنيا غيرنا هيفهمها، وكلمة واحدة بيننا كفاية تقلب اليوم كله. دي ثروتي الحقيقية.",
+ "أنا فخور بيكي قوي، حتى في الأيام اللي انتي مش شايفة فيها إنك عملتي حاجة. أنا شايف تعبك ومقدّره.",
+ "نص الشهر خلص بسرعة، ولسه عندي كلام أكتر بكتير من اللي فات. واضح إن الحكاية معاكي مبتخلصش أبدًا.",
+ "صوتك في آخر اليوم هو العلامة إن اليوم خلص على خير. مهما حصل، مكالمة منك بترجعني لنفسي تاني.",
+ "بحب تفاصيلك الصغيرة كلها، طريقتك وانتي مركزة ومكشرة، وحتى الحاجات اللي انتي مستغربة إني واخد بالي منها.",
+ "لو الدنيا لفت بينا ولقيتي الطريق صعب، افتكري إني ماسك إيدك، وهنعدي الأيام الوحشة سوا زي الحلوة.",
+ "وجودك خلّى أيامي العادية تستاهل تتحكي. المشوار بقى فسحة، والأكلة البسيطة بقت عزومة، عشان انتي معايا فيها.",
+ "مش محتاجة تكوني قوية طول الوقت قدامي. اتعبي واشتكي وعيطي لو حبيتي، هفضل شايفك غالية زي ما انتي.",
+ "كل مرة بفتكر أول كلام بيننا ببتسم زي العبيط، وبقول لنفسي يا ريتني عرفت ساعتها انتي هتبقي إيه بالنسبالي.",
+ "انتي صاحبتي قبل أي حاجة تانية، اللي بحكيلها من غير ما أرتب كلامي، ودي أحلى وأغلى حاجة فينا.",
+ "بدعيلك من قلبي إن ربنا يطمّن قلبك، ويبعد عنك أي حزن، ويكتبلك في كل خطوة خير أكتر من اللي بتتمنيه.",
+ "لما بتنجحي في حاجة أو تخلصي شغلانة تعبتي فيها، بحس إني أنا اللي كسبت. فرحتك دي فرحتي.",
+ "عايز أعمل معاكي ذكريات كتير، ونبدأ بخروجة الأسبوع ده. انتي تختاري المكان والميعاد، وأنا عليا الباقي كله.",
+ "لو فيه حاجة قصرت فيها معاكي أو زعلتك من غير قصد، عرفيني. راحتك تفرق معايا أكتر من إني أطلع صح.",
+ "بحبك وانتي مروقة ولابسة ومتشيكة، وبحبك أكتر وانتي منكوشة وزهقانة ومش طايقة حد. انتي حلوة في كل حالاتك.",
+ "قربنا على آخر درج، بس الكلام اللي جوايا عمره ما هيخلص. لو على قلبي كنت عملتلك دولاب بألف درج.",
+ "بكرة آخر رسالة في الدولاب. النهارده بس عايزك تعرفي إنك غالية عليا قوي، أكتر ما الكلام يقدر يوصف.",
+ "ده آخر درج، مش آخر الحكاية. بحبك النهارده، وناوي أحبك كل يوم بعده، وأفضل أقولهالك لحد ما تزهقي."
+];
+// =======================
+const $=id=>document.getElementById(id),preview=location.hash==="#preview";
+const ar=n=>n.toLocaleString("ar-EG",{useGrouping:false});
+const cairo=()=>{const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)};
+const start=Date.parse(CONFIG.start),DAY=864e5;
+let seen=[];try{seen=JSON.parse(localStorage.getItem("seen"))||[]}catch(e){}
+const unlocked=()=>preview?30:Math.max(0,Math.min(30,Math.floor((cairo()-start)/DAY)+1));
+$("title").textContent=CONFIG.title;
+const btn=LETTERS.map((t,i)=>{const b=document.createElement("button");b.textContent=ar(i+1);b.onclick=()=>show(i);$("g").appendChild(b);return b});
+function tick(){const u=unlocked();btn.forEach((b,i)=>{b.className=i>=u?"lock":seen.includes(i)?"seen":i===u-1?"today":""});
+$("status").textContent=u===0?"أول درج لسه مستني معاده":"اتفتح "+ar(u)+" من "+ar(30);
+if(u<30){const s=Math.max(0,Math.floor((start+u*DAY-cairo())/1000)),d=Math.floor(s/86400),f=n=>ar(n).padStart(2,"٠");$("count").textContent="الدرج الجاي بعد "+(d?ar(d)+" يوم و ":"")+f(Math.floor(s%86400/3600))+":"+f(Math.floor(s%3600/60))+":"+f(s%60)}else $("count").textContent="كل الأدراج مفتوحة ليكي"}
+function show(i){if(i>=unlocked()){$("status").textContent="الدرج "+ar(i+1)+" لسه مقفول، استني يومه";return}
+if(!seen.includes(i)){seen.push(i);try{localStorage.setItem("seen",JSON.stringify(seen))}catch(e){}}
+$("h").textContent="رسالة يوم "+ar(i+1);$("txt").textContent=LETTERS[i];$("sig").textContent=CONFIG.signature;$("ov").hidden=false;$("x").focus();tick()}
+$("x").onclick=()=>$("ov").hidden=true;addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").hidden=true});
+$("go").onclick=()=>{$("in").classList.add("open");$("go").hidden=true};
+tick();setInterval(tick,1000);
+</script>
